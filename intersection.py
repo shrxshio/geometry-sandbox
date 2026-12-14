@@ -21,12 +21,12 @@ def find_intersections(
     min_x, max_x, min_y, max_y = bounds
     intersections = []
 
-    # 1. Warm-start seeds (fast convergence from last frame)
+    # 1. Warm-start seeds 
     seeds = []
     if warm_seeds:
         seeds.extend(warm_seeds)
 
-    # 2. Coarse grid fallback seeds (in case shapes moved fast)
+    # 2. Coarse grid fallback seeds 
     xs = np.linspace(min_x, max_x, grid_n)
     ys = np.linspace(min_y, max_y, grid_n)
     for sx in xs:

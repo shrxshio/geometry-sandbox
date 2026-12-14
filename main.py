@@ -34,6 +34,7 @@ def main():
 
     dragging_item = None
     cached_intersections = []
+    pair_cache = {}  # (i, j) -> list of last intersections
     needs_recompute = True
 
     running = True
@@ -96,9 +97,19 @@ def main():
 
             for i in range(len(shapes)):
                 for j in range(i + 1, len(shapes)):
-                    pts = find_intersections(shapes[i], shapes[j], bounds=bounds, grid_n=6)
+                    key = (i, j)
+                    warm = pair_cache.get(key, [])
+                    pts = find_intersections(
+                        shapes[i], shapes[j],
+                        bounds=bounds,
+                        grid_n=4,
+                        max_iter=50,
+                        warm_seeds=warm
+                    )
+                    pair_cache[key] = pts
                     cached_intersections.extend(pts)
 
+            # Deduplicate
             unique = []
             for ix, iy in cached_intersections:
                 dup = False
